@@ -1,0 +1,21 @@
+Hi! The next lecture contains a construct(S3Origin) that was deprecated. The updated code looks like this:
+
+
+const s3Origin = S3BucketOrigin.withOriginAccessControl(deploymentBucket, {
+originAccessLevels: [AccessLevel.READ],
+});
+
+const distribution = new Distribution(this, 'SpacesFinderDistribution', {
+defaultRootObject: 'index.html',
+defaultBehavior: {
+origin: s3Origin
+}
+});
+
+Please use this as reference until I will update the video lecture.
+s
+Note: the git repository of this course is most likely up to date:
+
+https://github.com/alexhddev/CDK-course-resources
+
+Thanks and keep up the good work!
